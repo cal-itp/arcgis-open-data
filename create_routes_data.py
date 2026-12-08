@@ -13,7 +13,21 @@ from calitp_data_analysis import geography_utils, utils
 from loguru import logger
 from update_vars import OPEN_DATA_GCS, analysis_month
 
-credentials, _ = google.auth.default()
+from functools import cache
+
+from calitp_data_analysis.gcs_pandas import GCSPandas
+
+from calitp_data_analysis.gcs_geopandas import GCSGeoPandas
+
+@cache
+def gcs_geopandas():
+    return GCSGeoPandas()
+
+@cache
+def gcs_pandas():
+    return GCSPandas()
+
+# credentials, _ = google.auth.default()
 
 MONTHLY_ROUTES_COLS = [
     # route-shapes for month, use these to aggregate metrics
@@ -88,10 +102,7 @@ def add_shn_derived_columns(
     """
     SHARED_GCS = "gs://calitp-analytics-data/data-analyses/shared_data/"
 
-    shn = gpd.read_parquet(
-        f"{SHARED_GCS}state_highway_network.parquet",
-        storage_options={"token": credentials.token},
-    )
+    shn = gcs_geopandas().read_parquet(f"{SHARED_GCS}state_highway_network.parquet")
 
     # Buffer and simply the geometry slightly
     # when we have geopandas >= 0.1, we can use simplify_coverage to help simplify polygons
@@ -167,9 +178,8 @@ def publish_routes(analysis_month: str) -> gpd.GeoDataFrame:
     HWY_BUFFER_FT = 50
 
     routes = (
-        gpd.read_parquet(
+        gcs_geopandas().read_parquet(
             f"{OPEN_DATA_GCS}routes_{analysis_month}.parquet",
-            storage_options={"token": credentials.token},
             columns=MONTHLY_ROUTES_COLS,
         )
         .pipe(prep_route_shapes)
@@ -178,14 +188,13 @@ def publish_routes(analysis_month: str) -> gpd.GeoDataFrame:
 
     # need to drop dupes because of fanout from other columns we don't need in this context,
     # like organization_source_record_id or ntd_id
-    crosswalk = pd.read_parquet(
+    crosswalk = gcs_pandas().read_parquet(
         f"{OPEN_DATA_GCS}bridge_gtfs_analysis_name_x_ntd.parquet",
         columns=[
             "schedule_gtfs_dataset_name",
             "analysis_name",
             "caltrans_district_full",
         ],
-        filesystem=gcsfs.GCSFileSystem(),
     ).drop_duplicates()
 
     # Merge in crosswalk, which will filter out the feeds we don't want to publish
@@ -214,12 +223,15 @@ if __name__ == "__main__":
 
     routes = publish_routes(analysis_month)
 
-    utils.geoparquet_gcs_export(
-        routes, OPEN_DATA_GCS, f"export/ca_transit_routes_{analysis_month}"
-    )
-    utils.geoparquet_gcs_export(
-        routes, OPEN_DATA_GCS, "export/ca_transit_routes_latest"
-    )
+    gcs_geopandas().geo_data_frame_to_parquet(routes, f"{OPEN_DATA_GCS}export/ca_transit_routes_{analysis_month}.parquet")
+    gcs_geopandas().geo_data_frame_to_parquet(routes, f"{OPEN_DATA_GCS}export/ca_transit_routes_latest.parquet")
+    
+    # utils.geoparquet_gcs_export(
+    #     routes, OPEN_DATA_GCS, f"export/ca_transit_routes_{analysis_month}"
+    # )
+    # utils.geoparquet_gcs_export(
+    #     routes, OPEN_DATA_GCS, "export/ca_transit_routes_latest"
+    # )
 
     end = datetime.datetime.now()
     logger.info(f"{analysis_month}: export routes: {end - start}")

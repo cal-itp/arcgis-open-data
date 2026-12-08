@@ -1,28 +1,30 @@
 '2026-05-13':
   - Huntington Park Schedule
-  - Compton Schedule
 
 '2026-06-10':
   - SLO Peak Transit Schedule
-  - Stanford Schedule
   - Glendora Schedule
-  - San Diego Schedule
   - Bay Area 511 Santa Cruz Metro Schedule
-  - Bay Area 511 Fairfield and Suisun Transit Schedule
   - SLO Schedule
-  - Lake Schedule Remix
   - Yurok Schedule
 
 '2026-07-15':
   - Madera Metro Schedule
-  - Long Beach Schedule
   - SunLine Avail Schedule
-  - Elk Grove Schedule
   - North County Schedule
   - San Pedro Trolley Schedule
-  - SBMTD Schedule
 
 '2026-08-12':
+  - Cudahy Schedule
+  - Long Beach Transit Water Taxis GTFS Schedule
+  - Bellflower Remix Schedule
+
+'2026-09-16':
+  - Roseville Schedule
+  - Dana Point Trolley PassioGo Schedule
+  - San Clemente Trolley Schedule
+
+'2026-10-14':
   - Santa Ynez Mecatran Schedule
   - TCRTA Schedule
   - GET Schedule
@@ -33,13 +35,13 @@
   - Visalia Schedule
   - Merced GMV Schedule
   - Torrance Schedule
+  - Stanford Schedule
   - BruinBus Schedule
   - Unitrans Schedule
   - WeHo Schedule
   - Culver City Schedule
   - Bear Schedule
   - Calabasas Schedule
-  - Cudahy Schedule
   - Inglewood Schedule
   - Lompoc Schedule
   - Get Around Town Express Schedule
@@ -54,10 +56,10 @@
   - Monterey Salinas Schedule
   - Mariposa Grove Shuttle Schedule
   - Yosemite Valley Shuttle Schedule
+  - San Diego Schedule
   - YARTS Schedule
   - Riverside Schedule
   - Go West Schedule
-  - Yuma Schedule
   - San Diego International Airport Shuttles Schedule
   - Bay Area 511 Tri Delta Schedule
   - Bay Area 511 AC Transit Schedule
@@ -71,6 +73,7 @@
   - Bay Area 511 Dumbarton Express Schedule
   - Bay Area 511 Emery Express Schedule
   - Bay Area 511 Emery Go-Round Schedule
+  - Bay Area 511 Fairfield and Suisun Transit Schedule
   - Bay Area 511 Golden Gate Ferry Schedule
   - Bay Area 511 Golden Gate Transit Schedule
   - Bay Area 511 Golden Gate Park Shuttle Schedule
@@ -100,6 +103,7 @@
   - Tehama Schedule
   - Victor Valley Schedule
   - South County Transit Link Schedule
+  - Elk Grove Schedule
   - Sacramento Schedule
   - Santa Clarita Schedule
   - Yolobus Schedule
@@ -114,7 +118,6 @@
   - Yuba-Sutter Schedule
   - Amador Schedule
   - Banning Pass Schedule
-  - Beaumont Transit Schedule
   - Mountain Transit Schedule
   - Calaveras Schedule
   - Lawndale Schedule
@@ -123,6 +126,7 @@
   - LADPW Schedule
   - Eastern Sierra Schedule
   - El Dorado Schedule
+  - eTrans Dial-a-ride Schedule
   - Kern Schedule
   - Laguna Beach Schedule
   - TART, North Lake Tahoe Schedule
@@ -133,13 +137,14 @@
   - Morongo Basin Schedule
   - Needles Schedule
   - Desert Roadrunner Schedule
-  - Placer Schedule
   - Plumas Schedule
   - Palos Verdes PTA Schedule
+  - San Joaquin Paratransit
   - Sage Stage Schedule
   - Siskiyou Schedule
   - DowneyLink Avail Schedule
-  - Long Beach Transit Water Taxis GTFS Schedule
+  - Long Beach Schedule
+  - Placer Schedule
   - Foothill Schedule
   - Fresno Schedule
   - LA Metro Bus Schedule
@@ -148,17 +153,19 @@
   - Glendale Schedule
   - Artesia Schedule
   - Maywood Schedule
+  - Yurok Ferry Schedule
+  - Yurok Bus Schedule
   - Trinity Remix Schedule
   - Tuolumne Remix Schedule
-  - Bellflower Remix Schedule
   - Arvin Schedule
+  - Beaumont Transit Schedule
   - eTrans Schedule Remix
   - Glenn Schedule
+  - Lake Schedule Remix
   - Lassen Schedule Remix
   - Mountain Transit Schedule Remix
   - Nevada County Remix Schedule
   - Humboldt Schedule
-  - Roseville Schedule
   - Kings Schedule
   - LA DOT Schedule
   - LAX Shuttles Schedule
@@ -177,17 +184,17 @@
   - Alhambra Schedule
   - Baldwin Park Schedule
   - Clovis PassioGo Schedule
-  - Dana Point Trolley PassioGo Schedule
   - Bulldog Express PassioGo Schedule
   - Irvine CONNECT Schedule
   - CSULB Shuttle PassioGo Schedule
   - Spirit Bus Passio Schedule
   - Peppedine University Shuttles Schedule
-  - San Clemente Trolley Schedule
   - B-Line Schedule
+  - Yuma Schedule
   - Carson Circuit Schedule
   - El Monte RTAP Schedule
   - La Campana Schedule
+  - Compton Schedule
   - Fresno County Schedule
   - Beach Cities GMV Schedule
   - Basin Transit GMV Schedule
@@ -200,8 +207,10 @@
   - Pasadena Schedule
   - Manteca Schedule
   - Imperial Valley Transit Schedule
+  - SBMTD Schedule
   - SLORTA Schedule
   - SLO Connexionz Schedule
   - Santa Maria Schedule
   - StanRTA Schedule
+  - SunLine GMV Schedule
   - Metrolink Schedule
