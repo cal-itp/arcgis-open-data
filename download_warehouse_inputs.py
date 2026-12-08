@@ -39,6 +39,7 @@ if __name__ == "__main__":
         level="INFO",
     )
 
+    print(analysis_month)
     MONTH_DATE_COL = "month_first_day"
     start = datetime.datetime.now()
 
@@ -72,7 +73,7 @@ if __name__ == "__main__":
         geom_type="line",
     )
 
-    gcs_geopandas().geo_data_frame_to_parquet(monthly_routes, f'{OPEN_DATA_GCS}_routes{analysis_month}.parquet')
+    gcs_geopandas().geo_data_frame_to_parquet(monthly_routes, f'{OPEN_DATA_GCS}routes_{analysis_month}.parquet')
     # utils.geoparquet_gcs_export(
     #     monthly_routes, OPEN_DATA_GCS, f"routes_{analysis_month}"
     # )
